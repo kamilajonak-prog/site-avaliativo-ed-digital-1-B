@@ -1,0 +1,105 @@
+/* =========================================
+   VARIÁVEIS E DESIGN SYSTEM
+   ========================================= */
+:root {
+    --primary: #2563eb;
+    --bg: #ffffff;
+    --text: #1f2937;
+    --surface: #f3f4f6;
+    --radius: 12px;
+    --gap: 20px;
+    --transition: all 0.3s ease;
+}
+
+/* ALTO CONTRASTE */
+body.high-contrast {
+    --primary: #ffff00;
+    --bg: #000000;
+    --text: #ffffff;
+    --surface: #333333;
+}
+
+/* =========================================
+   RESET E BASE
+   ========================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: var(--transition);
+}
+
+/* =========================================
+   LAYOUT (GRID & FLEX)
+   ========================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: var(--surface);
+}
+
+/* Mobile-First Grid: 1 coluna por padrão */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: var(--gap);
+    padding: 5%;
+}
+
+/* Desktop: Ajuste aqui o número de colunas */
+@media (min-width: 768px) {
+    .grid-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* =========================================COMPONENTES
+   ========================================= */
+.card {
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 2px solid transparent;
+}
+
+.high-contrast .card { border-color: var(--primary); }
+
+.accordion-item {
+    border-bottom: 1px solid var(--text);
+    margin-bottom: 10px;
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 1rem;
+    text-align: left;
+    background: none;
+    color: var(--text);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.accordion-content {
+    display: none;
+    padding: 1rem;
+}
+
+.accordion-content.active { display: block; }
+
+/* Animação Scroll Reveal */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s all ease-out;
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
