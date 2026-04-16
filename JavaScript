@@ -1,0 +1,71 @@
+/* =========================================
+   GESTÃO DE DADOS (ARRAY DE OBJETOS)
+   ========================================= */
+const servicos = [
+    { titulo: "UX Design", desc: "Interfaces focadas no usuário." },
+    { titulo: "Acessibilidade", desc: "Web para todos os dispositivos." },
+    { titulo: "Performance", desc: "Sites rápidos e otimizados." }
+];
+
+const faqs = [
+    { q: "Como funciona o modo de contraste?", a: "Ele altera as variáveis CSS para cores de alta visibilidade." },
+    { q: "O layout é responsivo?", a: "Sim, utiliza CSS Grid com abordagem Mobile-First." }
+];
+
+/* =========================================
+   RENDERIZAÇÃO DINÂMICA
+   ========================================= */
+function renderContent() {
+    // Renderizar Cards
+    const container = document.getElementById('cards-container');
+    container.innerHTML = servicos.map(item => `
+        <article class="card">
+            <h3>${item.titulo}</h3>
+            <p>${item.desc}</p>
+        </article>
+    `).join('');
+
+    // Renderizar FAQ (Acordeão)
+    const faqContainer = document.getElementById('faq-container');
+    faqContainer.innerHTML = faqs.map((item, index) => `
+        <div class="accordion-item">
+            <button class="accordion-header" onclick="toggleAccordion(${index})">
+                ${item.q}
+            </button>
+            <div class="accordion-content" id="faq-${index}">
+                <p>${item.a}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+/* =========================================
+   ACESSIBILIDADE E COMPONENTES
+   ========================================= */
+let fontSize = 100;
+function changeFontSize(delta) {
+    fontSize += (delta * 10);
+    document.documentElement.style.fontSize = `${fontSize}%`;
+}
+
+function toggleContrast() {
+    document.body.classList.toggle('high-contrast');
+}
+
+function toggleAccordion(index) {
+    const contents = document.querySelectorAll('.accordion-content');
+    contents[index].classList.toggle('active');
+}
+
+// Scroll Reveal Observer
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+});
+
+// Inicialização
+document.addEventListener('DOMContentLoaded', () => {
+    renderContent();
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+});
